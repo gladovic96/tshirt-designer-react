@@ -1,0 +1,617 @@
+@import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600&display=swap");
+
+/* GLOBALNO */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+}
+
+body {
+  font-family: "Montserrat", system-ui, -apple-system, BlinkMacSystemFont,
+    "Segoe UI", sans-serif;
+  background-color: #dcdfe3;
+}
+
+/* GLAVNI LAYOUT */
+
+.home-page {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  background-color: #dedfe3;
+}
+
+.home-wrapper {
+  width: 100%;
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 280px 1fr 260px;
+  position: relative;
+}
+
+/* LEVA KOLONA – MENU */
+
+.nav-column {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  position: relative;
+  transition: width 0.2s ease, flex-basis 0.2s ease, background-color 0.2s ease;
+  z-index: 10;
+}
+
+.nav-column.open {
+  flex-basis: 280px;
+  background-color: #2f7c84;
+}
+
+.nav-column.collapsed {
+  flex-basis: 26px;
+  width: 26px;
+  background-color: #2f7c84;
+  align-items: center;
+}
+
+.nav-column.collapsed .nav-menu {
+  display: none;
+}
+
+.nav-top-row {
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 8px 0 0 18px;
+  position: relative;
+  z-index: 2;
+}
+
+.nav-column.collapsed .nav-top-row {
+  display: none;
+}
+
+.nav-toggle-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: none;
+  background: transparent;
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+  color: #f7f8fa;
+}
+
+.collapsed-label {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(-90deg);
+  transform-origin: center;
+  color: #ffffff;
+  font-size: 11px;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.nav-menu {
+  flex: 1;
+  padding: 50px 26px 32px;
+  color: #f7f8fa;
+  display: flex;
+  flex-direction: column;
+}
+
+.nav-links {
+  display: flex;
+  flex-direction: column;
+}
+
+.nav-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: #f7f8fa;
+  font-size: 12px;
+  font-weight: 600;
+  opacity: 0.92;
+  padding: 8px 0;
+  transition: opacity 0.15s ease, transform 0.15s ease;
+  cursor: pointer;
+}
+
+.nav-link + .nav-link {
+  margin-top: 20px;
+}
+
+.nav-link-line {
+  display: block;
+  height: 2px;
+  border-radius: 999px;
+  background-color: #f7f8fa;
+  width: 0;
+  opacity: 0.9;
+  transition: width 0.2s ease;
+}
+
+.nav-link-text {
+  white-space: nowrap;
+}
+
+.nav-link.active .nav-link-line {
+  width: 40px;
+}
+
+.nav-link:hover {
+  opacity: 1;
+  transform: translateX(2px);
+}
+
+.nav-link.favorite {
+  gap: 6px;
+}
+
+.favorite-dot {
+  font-size: 11px;
+  color: #ffb347;
+}
+
+.nav-secondary {
+  margin-top: 32px;
+}
+
+.nav-secondary-title {
+  margin: 0 0 10px;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  opacity: 0.9;
+}
+
+.nav-link.secondary {
+  display: block;
+  padding: 20px 0 0 0;
+}
+
+/* SREDINA – HERO */
+
+.hero-column {
+  background-color: #e7e8ec;
+  padding: 32px 60px 40px 60px;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  z-index: 1;
+}
+
+/* header – logo + mobile MENU dugme */
+
+.hero-header {
+  margin-bottom: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.hero-logo {
+  font-size: 13px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #6a6f77;
+}
+
+.hero-logo span {
+  display: block;
+}
+
+/* Mobile MENU button – vidi se samo na mobilu */
+
+.mobile-menu-btn {
+  display: none;
+  border: 1px solid #999;
+  background: transparent;
+  color: #444;
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  padding: 8px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+/* hero content – ti si podesio 390px */
+
+.hero-content {
+  max-width: 420px;
+  margin-top: 390px;
+}
+
+.hero-label-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.hero-label-line {
+  width: 40px;
+  height: 1px;
+  background-color: #b0b4bc;
+}
+
+.hero-label-text {
+  font-size: 13px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #7a7f88;
+}
+
+.hero-title {
+  font-size: 52px;
+  line-height: 1.02;
+  margin: 0 0 16px;
+  color: #393d44;
+}
+
+.hero-description {
+  margin: 0 0 28px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: #727780;
+}
+
+.hero-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 26px;
+  border-radius: 24px;
+  border: none;
+  cursor: pointer;
+  background-color: #f49b33;
+  color: #fff;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+}
+
+.hero-cta-arrow {
+  font-size: 16px;
+}
+
+/* DESNA KOLONA */
+
+.right-column {
+  background-color: #e0e1e5;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  z-index: 1;
+}
+
+.right-top-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.right-bottom-group {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.right-tile {
+  height: 110px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  padding: 12px 18px;
+  border-radius: 0;
+}
+
+/* 1. KORPA */
+
+.right-tile-cart {
+  background-color: #2f333a;
+  color: #f7f8fa;
+  justify-content: flex-start;
+  gap: 10px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.cart-icon {
+  font-size: 22px;
+}
+
+.cart-info {
+  display: flex;
+  flex-direction: column;
+  font-size: 12px;
+}
+
+.cart-label {
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  opacity: 0.7;
+}
+
+.cart-items {
+  opacity: 0.9;
+}
+
+.cart-price {
+  margin-left: auto;
+  font-weight: 600;
+}
+
+.right-tile-cart:hover {
+  background-color: #2f7c84;
+}
+
+/* 2. CREATIVE USER – VOTING */
+
+.right-tile-voting {
+  background-color: #2f333a;
+  color: #f7f8fa;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  gap: 20px;
+}
+
+.voting-icon {
+  font-size: 40px;
+}
+
+.voting-texts {
+  display: flex;
+  flex-direction: column;
+}
+
+.voting-label {
+  font-size: 12px;
+  padding-bottom: 5px;
+  margin-top: 10px;
+  opacity: 0.9;
+}
+
+.voting-main {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.right-tile-voting:hover {
+  background-color: #2f7c84;
+}
+
+/* 3,4,5 – KATEGORIJE */
+
+.right-tile-category {
+  position: relative;
+  color: #f7f8fb;
+  cursor: pointer;
+  overflow: hidden;
+}
+
+.right-tile-category::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("/img/img-1.jpg");
+  background-size: cover;
+  background-position: center;
+  transform: scale(1.02);
+}
+
+.right-tile-category::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  transition: background 0.2s ease;
+}
+
+.right-tile-category:hover::after {
+  background: rgba(244, 155, 51, 0.8);
+}
+
+.right-card-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.right-card-label {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  opacity: 0.9;
+}
+
+.right-card-title {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* SLIKA MAJICE – desktop: vidi se normalno, desno */
+
+.hero-shirt-wrapper {
+  position: absolute;
+  right: 260px;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+  opacity: 1;
+  z-index: 2;
+}
+
+.hero-shirt-image {
+  max-height: 460px;
+  display: block;
+}
+
+/* =========================
+   RESPONSIVE
+   ========================= */
+
+/* TABLET / LAPTOP srednji – 2 kolone, desna kolona ispod */
+@media (max-width: 1100px) {
+  .home-wrapper {
+    grid-template-columns: 240px minmax(0, 1fr);
+  }
+
+  .right-column {
+    min-height: auto;
+    grid-column: 1 / -1;
+    order: 3;
+  }
+
+  .hero-shirt-wrapper {
+    right: 40px;
+  }
+}
+
+/* MOBILNI – jedan stupac; meni uzan, kartice manje, 3 donje bez zaobljenja */
+@media (max-width: 768px) {
+  .home-wrapper {
+    grid-template-columns: 1fr;
+  }
+
+  /* MENU kao uzan overlay – širina samo koliko treba tekstu */
+  .nav-column {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100vh;
+  }
+
+  .nav-column.open {
+    width: auto;
+    max-width: 230px; /* uži meni */
+    flex-basis: auto;
+    box-shadow: 8px 0 30px rgba(0, 0, 0, 0.35);
+  }
+
+  .nav-column.collapsed {
+    display: none;
+  }
+
+  .nav-menu {
+    padding: 70px 16px 24px; /* manji padding da meni bude kompaktan */
+  }
+
+  /* manji spacing u meniju na telefonu */
+  .nav-link + .nav-link {
+    margin-top: 12px;
+  }
+
+  .nav-link.secondary {
+    padding-top: 8px;
+  }
+
+  .hero-column {
+    padding: 20px 16px 32px;
+  }
+
+  /* Mobile MENU dugme vidljivo */
+  .mobile-menu-btn {
+    display: inline-flex;
+  }
+
+  /* na telefonu nema 390px da beži dole */
+  .hero-content {
+    margin-top: 80px;
+  }
+
+  .hero-title {
+    font-size: 38px;
+  }
+
+  /* SLIKA – na telefonu ispod teksta, manja */
+  .hero-shirt-wrapper {
+    position: static;
+    transform: none;
+    opacity: 1;
+    margin-top: 24px;
+    text-align: center;
+  }
+
+  .hero-shirt-image {
+    max-width: 70%;
+    height: auto;
+    margin: 0 auto;
+  }
+
+  /* DESNA KOLONA – kompaktnije */
+  .right-column {
+    min-height: auto;
+    padding: 16px;
+    background-color: transparent;
+  }
+
+  /* gornje dve kartice (cart + voting) male, u jednom redu */
+  .right-top-group {
+    flex-direction: row;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+
+  .right-tile {
+    height: auto;
+    padding: 10px 12px;
+    border-radius: 12px; /* za ove gore ostaje blago zaobljeno */
+  }
+
+  .right-tile-cart,
+  .right-tile-voting {
+    flex: 1;
+  }
+
+  .cart-icon {
+    font-size: 18px;
+  }
+
+  .voting-icon {
+    font-size: 18px;
+  }
+
+  .cart-info {
+    font-size: 11px;
+  }
+
+  .cart-price {
+    font-size: 12px;
+  }
+
+  .voting-label {
+    font-size: 11px;
+    margin-top: 0;
+  }
+
+  .voting-main {
+    font-size: 13px;
+  }
+
+  /* DONJE TRI KARTICE – bez zaobljenih ćoškova na telefonu */
+  .right-bottom-group {
+    margin-top: 8px;
+  }
+
+  .right-tile-category {
+    border-radius: 0; /* ovo ti rešava Urban / April / Black da budu "oštri" */
+  }
+}
